@@ -21,7 +21,7 @@ public class GrpcClient {
 
             Task created = stub.createTask(CreateTaskRequest.newBuilder()
                     .setTitle("Review gRPC example")
-                    .setOwner("Salma")
+                    .setOwner("User")
                     .build());
             System.out.println(created);
         } finally {
