@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package tasks;
+
+option java_multiple_files = true;
+option java_package = "tasks.grpc.generated";
+
+service TaskService {
+  rpc GetTask (GetTaskRequest) returns (Task);
+  rpc CreateTask (CreateTaskRequest) returns (Task);
+}
+
+message GetTaskRequest {
+  int32 id = 1;
+}
+
+message CreateTaskRequest {
+  string title = 1;
+  bool completed = 2;
+  string owner = 3;
+}
+
+message Task {
+  int32 id = 1;
+  string title = 2;
+  bool completed = 3;
+  string owner = 4;
+}

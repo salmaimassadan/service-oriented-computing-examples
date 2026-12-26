@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.example</groupId>
+    <artifactId>service-oriented-computing-examples</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>soap</artifactId>
+  <dependencies>
+    <dependency><groupId>org.example</groupId><artifactId>common</artifactId><version>${project.version}</version></dependency>
+    <dependency><groupId>com.sun.xml.ws</groupId><artifactId>jaxws-rt</artifactId><version>4.0.3</version></dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>com.sun.xml.ws</groupId>
+        <artifactId>jaxws-maven-plugin</artifactId>
+        <version>4.0.3</version>
+        <executions>
+          <execution>
+            <goals><goal>wsimport</goal></goals>
+            <configuration>
+              <wsdlDirectory>${project.basedir}/src/main/resources/wsdl</wsdlDirectory>
+              <wsdlFiles><wsdlFile>tasks.wsdl</wsdlFile></wsdlFiles>
+              <packageName>tasks.soap.generated</packageName>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

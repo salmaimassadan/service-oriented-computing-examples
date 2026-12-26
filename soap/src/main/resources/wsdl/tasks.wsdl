@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:t="http://example.org/tasks"
+    targetNamespace="http://example.org/tasks">
+
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://example.org/tasks" elementFormDefault="qualified">
+      <xsd:element name="GetTaskRequest">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="taskId" type="xsd:int"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetTaskResponse" type="t:Task"/>
+      <xsd:element name="CreateTaskRequest">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="title" type="xsd:string"/>
+          <xsd:element name="completed" type="xsd:boolean"/>
+          <xsd:element name="owner" type="xsd:string"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CreateTaskResponse" type="t:Task"/>
+      <xsd:element name="TaskNotFound" type="xsd:string"/>
+      <xsd:complexType name="Task">
+        <xsd:sequence>
+          <xsd:element name="id" type="xsd:int"/>
+          <xsd:element name="title" type="xsd:string"/>
+          <xsd:element name="completed" type="xsd:boolean"/>
+          <xsd:element name="owner" type="xsd:string"/>
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+  </wsdl:types>
+
+  <wsdl:message name="GetTaskInput"><wsdl:part name="parameters" element="t:GetTaskRequest"/></wsdl:message>
+  <wsdl:message name="GetTaskOutput"><wsdl:part name="parameters" element="t:GetTaskResponse"/></wsdl:message>
+  <wsdl:message name="CreateTaskInput"><wsdl:part name="parameters" element="t:CreateTaskRequest"/></wsdl:message>
+  <wsdl:message name="CreateTaskOutput"><wsdl:part name="parameters" element="t:CreateTaskResponse"/></wsdl:message>
+  <wsdl:message name="TaskNotFoundMessage"><wsdl:part name="fault" element="t:TaskNotFound"/></wsdl:message>
+
+  <wsdl:portType name="TaskPortType">
+    <wsdl:operation name="GetTask">
+      <wsdl:input message="t:GetTaskInput"/>
+      <wsdl:output message="t:GetTaskOutput"/>
+      <wsdl:fault name="TaskNotFound" message="t:TaskNotFoundMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="CreateTask">
+      <wsdl:input message="t:CreateTaskInput"/>
+      <wsdl:output message="t:CreateTaskOutput"/>
+    </wsdl:operation>
+  </wsdl:portType>
+
+  <wsdl:binding name="TaskBinding" type="t:TaskPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetTask">
+      <soap:operation soapAction="http://example.org/tasks/GetTask"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+      <wsdl:fault name="TaskNotFound"><soap:fault name="TaskNotFound" use="literal"/></wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CreateTask">
+      <soap:operation soapAction="http://example.org/tasks/CreateTask"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <wsdl:service name="TaskService">
+    <wsdl:port name="TaskPort" binding="t:TaskBinding">
+      <soap:address location="http://localhost:8081/tasks"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

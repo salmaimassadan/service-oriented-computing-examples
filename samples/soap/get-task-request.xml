@@ -1,0 +1,8 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:t="http://example.org/tasks">
+  <soap:Body>
+    <t:GetTaskRequest>
+      <t:taskId>42</t:taskId>
+    </t:GetTaskRequest>
+  </soap:Body>
+</soap:Envelope>

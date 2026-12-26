@@ -1,0 +1,11 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:t="http://example.org/tasks">
+  <soap:Body>
+    <t:GetTaskResponse>
+      <t:id>42</t:id>
+      <t:title>Prepare Service Computing report</t:title>
+      <t:completed>false</t:completed>
+      <t:owner>Meron</t:owner>
+    </t:GetTaskResponse>
+  </soap:Body>
+</soap:Envelope>

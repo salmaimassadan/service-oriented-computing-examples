@@ -1,0 +1,9 @@
+### Retrieve task 42
+GET http://localhost:8080/api/tasks/42
+Accept: application/json
+
+### Create a task
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+
+{"title": "Review gRPC example", "completed": false, "owner": "Meron"}

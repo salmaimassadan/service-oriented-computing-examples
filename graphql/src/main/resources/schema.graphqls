@@ -1,0 +1,14 @@
+type Task {
+  id: ID!
+  title: String!
+  completed: Boolean!
+  owner: String
+}
+
+type Query {
+  task(id: ID!): Task
+}
+
+type Mutation {
+  createTask(title: String!, completed: Boolean = false, owner: String): Task!
+}

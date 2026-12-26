@@ -1,0 +1,6 @@
+query {
+  task(id: "42") {
+    title
+    completed
+  }
+}
