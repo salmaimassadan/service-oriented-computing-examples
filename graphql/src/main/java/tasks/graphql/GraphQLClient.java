@@ -15,7 +15,7 @@ public class GraphQLClient {
                 query { task(id: "42") { title completed } }
                 """);
         send("""
-                mutation { createTask(title: "Review gRPC example", owner: "Meron") { id title } }
+                mutation { createTask(title: "Review gRPC example", owner: "Salma") { id title } }
                 """);
     }
 
